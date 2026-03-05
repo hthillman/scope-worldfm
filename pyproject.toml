@@ -1,0 +1,33 @@
+[project]
+name = "scope-worldfm"
+version = "0.1.0"
+description = "Real-time novel view synthesis using WorldFM for Daydream Scope"
+requires-python = ">=3.12"
+dependencies = [
+    # WorldFM is loaded via sys.path from a local clone (not pip-installable).
+    # The user sets the repo path in the "WorldFM Repo Path" load parameter.
+    # These are deps that WorldFM needs but Scope doesn't already provide:
+    "kornia",
+    "open3d",
+    "trimesh",
+    "plyfile",
+    "imageio[ffmpeg]",
+    "pytorch-lightning",
+    "einops",
+    "timm",
+    "omegaconf",
+    "utils3d @ git+https://github.com/EasternJournalist/utils3d.git",
+]
+
+[project.entry-points."scope"]
+scope_worldfm = "scope_worldfm"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scope_worldfm"]
